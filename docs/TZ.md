@@ -54,7 +54,7 @@ izohlar · reyting agregatori · striming ichida ko'rish
 
 Bu ro'yxatga yangi funksiya **faqat yangi TZ versiyasi bilan** qo'shiladi.
 
-### Tartib va maqsad sanalar (TZ 1.30, sanalar TZ 1.35)
+### Tartib va maqsad sanalar (TZ 1.30, sanalar TZ 1.40)
 
 Doira o'zgarmagan, faqat tartib (foydalanuvchi qarori, 2026-11-13). **TZ 1.32
 (2026-11-17):** hamma maqsad sana 4 kunga surildi — reja 2026-11-13 dan emas, 2026-11-17
@@ -67,23 +67,26 @@ bo'lindi: F9a — web launch, F9b — do'kon launch'i. **TZ 1.37 (2026-11-23):**
 2026-11-29 da kim bo'lsa, o'shalar bilan boshlanadi (2026-11-23 da 4 tester), taklif davom
 etadi; Google Play (F9b) $25 topilguncha to'xtaydi; testerlar Android ilovani APK fayl
 sifatida oladi; web launch'ning pulsiz yo'li foydalanuvchi tanlovini kutadi. **TZ 1.38:** web launch
-AI'siz; F8 va F7 F9a dan keyin.
+AI'siz; F8 va F7 F9a dan keyin. **TZ 1.40 (2026-12-23):** alfa 2026-11-29 da amalda
+boshlanmadi (11-29 dan beri bazada `recommendation_shown` 0, `alpha_tester` belgisi 0);
+hamma sana **+37 kun**, oraliqlar o'zgarmagan: alfa **2027-01-05**, alfa qarori
+**2027-01-19**, web launch **2027-01-21**.
 
 | # | Faza | Maqsad sana | Shart |
 |---|---|---|---|
 | 1 | F4 — AI assistant, yopish | 2026-11-19 | **Yopildi 2026-11-18** (TZ 1.34), ikki ochiq yozuv bilan: FR-8 birinchi belgi (TZ 1.33) va F3 band 5 — film sahifasi mobil LCP 4.6 s, INP o'lchanmagan. Ikkalasi F9a shartiga ko'chdi |
 | 2 | F5 — alfa kodi (telemetriya, metrika, "noto'g'ri" tugmasi) | 2026-11-22 | F4 yopilgan |
-| 3 | F5 — testerlar yig'iladi, alfa boshlanadi | 2026-11-29: kim bo'lsa, o'shalar bilan (TZ 1.37) | F5 texnik gate'i yashil (2026-11-22); maqsad 12 ta Android telefon + Gmail, 15 gacha (TZ 1.35); taklif davom etadi; 2026-12-06 gacha 12 bo'lmasa — qaror o'sha son bilan, "zaif signal" (TZ 1.37) |
+| 3 | F5 — testerlar yig'iladi, alfa boshlanadi | **2027-01-05** (TZ 1.40; avval 2026-11-29): kim bo'lsa, o'shalar bilan (TZ 1.37) | F5 texnik gate'i yashil (2026-11-22); maqsad 12 ta Android telefon + Gmail, 15 gacha (TZ 1.35); taklif davom etadi; 2027-01-12 gacha 12 bo'lmasa — qaror o'sha son bilan, "zaif signal" (TZ 1.37) |
 | 4 | F6 — mobil ilova, **Android birinchi**, alfa ketayotgan paytda | ekranlar 2026-12-05 gacha (reja); testerlarga APK fayl, Play'siz (TZ 1.37) | F5 texnik gate'i; mahsulot darvozasini kutmaydi. Play yopiq testi F9b ga ko'chdi (TZ 1.37) |
-| 5 | F5 — alfa qarori (mahsulot darvozasi) | 2026-12-13 | 2 hafta ma'lumot (29-noyabrdan) |
-| 6 | F9a — web launch tayyorligi va ochiq web launch | 2026-12-15, **AI'siz** (TZ 1.38) | **F5 mahsulot darvozasi o'tgan** (15% va 70%); **AI'siz (TZ 1.38):** assistant yashirin, film sahifasidagi izoh faqat keshdan yoki shablondan (`named_traits`), so'rovda Gemini chaqirilmaydi; Gemini pullik tarifi va FR-8 mezoni (TZ 1.33) — assistant qaytishidan oldin, launch uchun emas; film sahifasi jonli saytda mobil LCP < 2.5 s (3 o'lchov mediani) va INP < 200 ms (TZ 1.34) |
+| 5 | F5 — alfa qarori (mahsulot darvozasi) | **2027-01-19** (TZ 1.40; avval 2026-12-13) | 2 hafta ma'lumot (2027-01-05 dan) |
+| 6 | F9a — web launch tayyorligi va ochiq web launch | **2027-01-21** (TZ 1.40; avval 2026-12-15), **AI'siz** (TZ 1.38) | **F5 mahsulot darvozasi o'tgan** (15% va 70%); **AI'siz (TZ 1.38):** assistant yashirin, film sahifasidagi izoh faqat keshdan yoki shablondan (`named_traits`), so'rovda Gemini chaqirilmaydi; Gemini pullik tarifi va FR-8 mezoni (TZ 1.33) — assistant qaytishidan oldin, launch uchun emas; film sahifasi jonli saytda mobil LCP < 2.5 s (3 o'lchov mediani) va INP < 200 ms (TZ 1.34) |
 | 7 | F9b — do'konga ariza (Google Play) | **to'xtatilgan, $25 topilguncha** (TZ 1.37). Play yopiq testi — pul va 12 tester bo'lganda; ariza — 12-tester qo'shilgandan 14 kun keyin; do'konda — Google ko'rigidan keyin (odatda 7 kungacha) | F6 gate'i, F9a, Play yopiq testi 14 kun (TZ 1.31: F7 va F8 ni kutmaydi) |
 | 8 | F8 — Smart Watchlist + Group Match (va sayqal) | F9a (web launch) dan keyin (TZ 1.38) | F9a |
 | 9 | F7 — Character Match, yurist ko'rigigacha flag ortida | F8 dan keyin, yangilanish sifatida | F8 gate'i |
 | — | iOS | **hozir rejalanmaydi**; alohida qaror, 2027-yil yanvar | Avval Android (TZ 1.31) |
 
 **Qurish alfa paytida ketadi, ochiq launch alfa natijasidan keyin.** F6 va F9a ishlari
-alfa davomida (2026-11-29 — 2026-12-13) quriladi; ochiq launch (web ham, do'kon ham)
+alfa davomida (2027-01-05 — 2027-01-19, TZ 1.40) quriladi; ochiq launch (web ham, do'kon ham)
 F5 mahsulot darvozasi o'tgandan keyin bo'ladi. 15% metrikasi yiqilsa — dvigatel qayta
 ishlanadi va launch to'xtaydi (§8).
 
@@ -111,7 +114,7 @@ yuqoridagi doiraga ta'sir qilmaydi.
 | Qidiruvda striming provayderi filtri (F3 prompti). Katalogda provayder ma'lumoti yo'q — avval ingestion (TMDB watch providers). **2026-10-12:** keyingi band bilan birga — UZ uchun ma'lumot yo'q | Keyingi band bilan | 2026-09-29 |
 | Onboarding: film tanlashdan baholashga o'tishda CLS **0.021** (mock, 390 px, ru; 2026-10-12, onboarding saqlash xatosini tekshirayotganda ko'rildi). Manbai aniqlanmagan: qadam slayd-animatsiyasi, poster yoki sticky foot bo'lishi mumkin — avval layout-shift manbalarini (`sources`) o'lchash kerak. Kichik, lekin "CLS 0" qoidasiga zid | 6-bosqichda yoki alohida | 2026-10-12 |
 | **"Qayerdan ko'rish mumkin" — hozir qurilmaydi** (foydalanuvchi qarori, 2026-10-12: asosiy bozor uchun doim bo'sh chiqadi). TMDB/JustWatch O'zbekistonni qo'llamaydi: TMDB'ning 139 region ro'yxatida UZ yo'q, KZ, KG, TJ, TM ham yo'q; qo'shnilardan faqat UA, BY, AZ. **O'lchov** (2026-10-12): katalogdagi 500 tadan 100 ta tasodifiy film (`random.Random(20261012)`), `GET /movie/{id}/watch/providers` — qamrov US 97/100, TR 65, RU 63, **UZ 0**. **Variantlar:** (a) foydalanuvchiga region tanlatish va RU/TR ni ko'rsatish — avval Kinopoisk/Okko O'zbekistondan amalda ishlashini tekshirish kerak, **tekshirilmagan**; (b) mahalliy xizmatlar ro'yxatini qo'lda yuritish; (c) litsenziyali mahalliy striming xizmati bilan hamkorlik. Shartlari: `docs/costs.md`, 3-bo'lim | Testerlardan "qayerdan ko'rasiz?" savoliga javob kelgandan keyin | 2026-10-12 |
-| Onboardingda "nimasi yoqdi?" chiplari 14 ta traitning hammasini ko'rsatadi; dizaynda filmga xos ~5 ta. Filmning kuchli traitlarini onboarding javobiga qo'shish kerak | **Alfadan keyin** (2026-12-13 dan keyin; alfa paytida dvigatel va onboarding o'zgarmaydi; TZ 1.31) | 2026-09-29 |
+| Onboardingda "nimasi yoqdi?" chiplari 14 ta traitning hammasini ko'rsatadi; dizaynda filmga xos ~5 ta. Filmning kuchli traitlarini onboarding javobiga qo'shish kerak | **Alfadan keyin** (2027-01-19 dan keyin, TZ 1.40; alfa paytida dvigatel va onboarding o'zgarmaydi; TZ 1.31) | 2026-09-29 |
 | Izohlarning kunlik limiti (FR-6, `explanation_daily_calls_per_user` = 20) tugaganda foydalanuvchi buni bilmaydi: film sahifasi jim zaxira matnga ("Ta'mingiz og'gan jihatlarda bu film ko'p filmlardan kuchliroq: …") o'tadi. Interfeys limit tugaganini aytishi kerak (masalan, "Bugungi izohlar tugadi, ertaga yangilanadi"), yoki zaxira matnga o'tish aniq belgilanishi kerak. **Yarmi bajarildi (2026-10-13):** API endi sababni beradi — `ExplanationOut.reason` (`no_generator`, `daily_cap`, `no_taste`, `no_traits`, `nothing_named`, `failed`, `rejected`), va interfeys endi jumla kelmasligi aniq bo'lganda indikatorni ko'rsatmaydi (`lib/explanations.ts`). **Qolgani:** limit tugaganini foydalanuvchiga **aytish** — uch tilda matn kerak, shuning uchun alohida qadam. F2 qo'lda tekshiruvida topildi (2026-10-02): ~20 ta izoh yaratilgan, limitga yetilgan, keyin zaxira matn. Narx muammo emas (o'lchangan, 2026-10-02, 19 ta cost qatori): izoh o'rtacha 187 kirish / 29.6 chiqish tokeni → standart tarifda ($0.30 / $2.50) $0.00013; limit to'liq ishlatilsa oyiga 600 ta ≈ $0.08 — TZ §5 maqsadi ($0.20) ichida | **Testerlardan oldin** (2026-11-23; TZ 1.31) | 2026-10-02 |
 | Izoh keshining kalitiga sabablar: `explanations` qatorida izoh qaysi sabablar bilan yozilgani saqlanadi, sabablar o'zgarsa (yangi qoida, katalog o'sishi, ta'm o'zgarishi) — kesh o'tkazib yuboriladi va izoh qayta yoziladi. Migratsiya kerak. Hozircha qoida o'zgarganda eski izohlar qo'lda o'chiriladi (2026-10-02: bitta foydalanuvchining izohlari, ruxsat bilan; 2026-10-22: TZ 1.27 da sabab tomonidagi qatorlar, ruxsat bilan — ADR 0008) | Keyin, F5 dan keyin (TZ 1.31) | 2026-10-02 |
 | Traitlarni qayta baholash (trait ta'riflari va prompt): `visual_style` (o'rtacha 75.8, σ 14.3) va `emotional_intensity` (72.5, σ 14.3) deyarli hamma filmda baland — trait ajratmaydi; promptga "oddiy film = 50" kabi shkala ko'rsatmasi kerak. **Arzon, lekin jarayon qimmat:** 500 film ≈ $0.28 standart tarifda (bepul tarifda $0), lekin qayta baholash 50 filmlik qo'lda ko'rikni bekor qiladi (qayta o'tkaziladi) va barcha embeddinglarni qayta hisoblashni talab qiladi (embedding matnida trait xulosasi bor) | Alohida qaror; 5 000 film bosqichidan oldin | 2026-10-02 |
@@ -455,6 +458,7 @@ To'liq shartnoma — `services/api/app/schemas.py` va `/docs` (OpenAPI).
 | GET | `/me` | Akkaunt xulosasi | ha |
 | DELETE | `/me` | Akkaunt ma'lumotini o'chirish | ha |
 | GET | `/me/dna` | Movie DNA: ta'm vektori, statistika | ha |
+| GET | `/me/export` | Foydalanuvchining hamma ma'lumoti bitta JSON faylda (`users` ga bog'langan har jadval, kirish yozuvi, film nomlari); `Cache-Control: no-store` (F9a, `docs/legal.md` §3) | ha |
 | POST | `/assistant/chat` | Assistant (SSE oqim) | ha |
 | GET | `/character/match` | Character Match | ha |
 
@@ -515,13 +519,13 @@ Shuning uchun har fazada qo'shimcha shartlar bor:
 |---|---|---|
 | F5 (alfa) | Tavsiya qilingan film 7 kun ichida ko'rildi | ≥ 15% |
 | F5 (alfa) | Onboardingni tugatganlar ulushi | ≥ 70% |
-| F5 (alfa) | Testerlar, davomiylik, suhbatlar | 12 tester (Android telefon + Gmail; maqsad 15, TZ 1.35), 2 hafta, 5 ta suhbat; 2026-12-06 gacha 12 bo'lmasa — o'sha son bilan, "zaif signal" (TZ 1.37) |
+| F5 (alfa) | Testerlar, davomiylik, suhbatlar | 12 tester (Android telefon + Gmail; maqsad 15, TZ 1.35), 2 hafta, 5 ta suhbat; 2027-01-12 gacha 12 bo'lmasa — o'sha son bilan, "zaif signal" (TZ 1.37, sana TZ 1.40) |
 | Launch | D7 retention | ≥ 25% |
 | Launch | Birinchi haftada baholar soni (o'rtacha) | ≥ 10 |
 | Launch | Assistant so'rovi (foydalanuvchiga) | ≥ 2 |
 
-**F5 darvozasi (TZ 1.30; sanalar TZ 1.35):** 12 tester, 2 hafta (2026-11-29 — 2026-12-13), 5 ta suhbat.
-15% va 70% mezonlari o'zgarmagan. **TZ 1.37:** alfa 2026-11-29 da kim bo'lsa, o'shalar bilan boshlanadi, taklif davom etadi. 2026-12-06 gacha 12 tester bo'lmasa, 2026-12-13 dagi qaror o'sha son bilan qilinadi va hisobotda **"zaif signal"** deb belgilanadi; mezonlar o'zgarmaydi (masalan 4 kishida 70% = kamida 3, 2.8 yuqoriga).
+**F5 darvozasi (TZ 1.30; sanalar TZ 1.40):** 12 tester, 2 hafta (2027-01-05 — 2027-01-19), 5 ta suhbat.
+15% va 70% mezonlari o'zgarmagan. **TZ 1.37:** alfa boshlanish kunida (TZ 1.40: 2027-01-05) kim bo'lsa, o'shalar bilan boshlanadi, taklif davom etadi. 2027-01-12 gacha 12 tester bo'lmasa, 2027-01-19 dagi qaror o'sha son bilan qilinadi va hisobotda **"zaif signal"** deb belgilanadi; mezonlar o'zgarmaydi (masalan 4 kishida 70% = kamida 3, 2.8 yuqoriga).
 
 **Qurish to'xtamaydi, launch to'xtaydi.** Mobil ilova (F6) va web launch tayyorligi (F9a)
 alfa davomida quriladi va mahsulot darvozasini kutmaydi. Ochiq launch — web (F9a) ham,
@@ -531,7 +535,7 @@ qayta ishlanadi va launch to'xtaydi**; dvigateldan keyin alfa qayta o'tkaziladi.
 **Launch uchun ikkala mezon shart (TZ 1.31).** 70% yiqilsa — onboarding tuzatiladi va
 qayta o'lchanadi, dvigatel qayta ishlanmaydi; launch onboarding mezoni o'tguncha
 to'xtaydi. **15% metrikasi faqat 7 kunlik oynasi yopilgan tavsiyalar bo'yicha
-hisoblanadi** (2026-12-13 dagi qarorda: 2026-12-06 gacha ko'rsatilganlar); hisobotda
+hisoblanadi** (2027-01-19 dagi qarorda: 2027-01-12 gacha ko'rsatilganlar; TZ 1.40); hisobotda
 nechta tavsiya kirgani aytiladi. (Oldingi
 qoida — "F5 metrikasi yetmasa mobil ilovaga o'tilmaydi" — TZ 1.30 bilan almashtirildi.)
 
@@ -569,6 +573,7 @@ Bu TZ o'zgarsa, versiya raqami oshadi va o'zgarish shu bo'limda qayd etiladi.
 | 1.36 | 2026-11-23 | `alpha_tester` belgisi kelgan hamma testerga qo'yiladi (15 kelsa — 15); 70% va 15% mezonlari belgilangan hammasi bo'yicha hisoblanadi (15 kishida 70% = kamida 11). Mezonlarning o'zi o'zgarmagan (foydalanuvchi qarori) |
 | 1.37 | 2026-11-23 | Pul va testerlar (foydalanuvchi, 2026-11-23: karta bor, hozir $25 yo'q; testerlar 4 ta). **(1) Alfa 2026-11-29 da kim bo'lsa, o'shalar bilan boshlanadi**, taklif davom etadi; 2026-12-06 gacha 12 tester bo'lmasa, 2026-12-13 dagi qaror o'sha son bilan qilinadi va **"zaif signal"** deb belgilanadi; 15% va 70% o'zgarmaydi. **(2) Google Play (F9b) $25 topilguncha to'xtaydi**; Play yopiq testi — "pul va 12 tester bo'lganda", ariza undan 14 kun keyin. Play akkaunti, Play uchun imzo va yopiq test treki F6 dan F9b ga ko'chdi. **(3) F6 davom etadi**; testerlar Android ilovani APK fayl sifatida oladi (Play'siz, CI build'i), yo'riqnoma `docs/testers-android.md`; F6 qo'lda ro'yxatida "Play yopiq testidan o'rnatildi" o'rniga "tester APK'ni yo'riqnoma bo'yicha o'zi o'rnatdi". **(4) Web launch (F9a) uchun Gemini pullik tarifi ($50 hold) ham pul talab qiladi**: pulsiz variantlar `docs/STATUS.md` da, tanlov foydalanuvchida, hech biri qurilmaydi. F6 qarorlari (2026-11-23): offline va push 2026-12-08 dan keyin, `isar_community`, "film chiqdi" push'i backlog'da |
 | 1.38 | 2026-11-23 | Foydalanuvchi qarorlari. **(1) Web launch (F9a) AI'siz** — TZ 1.37 dagi A varianti: assistant yashirin, film sahifasidagi izoh faqat keshdan yoki shablondan (`named_traits`), so'rovda Gemini chaqirilmaydi. Kodi F9a vaqtida yoziladi, hozir emas. Gemini pullik tarifi va FR-8 mezoni (TZ 1.32/1.33) F9a shartidan chiqdi: pul topilganda assistant qaytadi va FR-8 o'shanda, pullik tarifda o'lchanadi; mezon yumshatilmaydi. **(2) F8 va F7 F9a dan keyin boshlanadi** (do'kondan keyin emas, TZ 1.31 o'rniga). **(3)** F6 qo'lda ro'yxati: tester APK'ni yo'riqnoma bo'yicha o'zi o'rnatadi (TZ 1.37 dagi o'zgarish tasdiqlandi). Release APK bitta doimiy kalit bilan imzolanadi (kalit repo'dan tashqarida, CI'da GitHub secret) |
+| 1.40 | 2026-12-23 | **Sanalar +37 kun** (foydalanuvchi qarori, 2026-12-23): alfa 2026-11-29 da amalda boshlanmadi — 11-29 dan 12-23 gacha bazada `recommendation_shown`, `onboarding_done` va assistant so'rovi 0, `alpha_tester` belgisi 0, testerlar APK'si (android run 19) 2026-12-08 da muddati o'tib o'chgan. Yangi sanalar, oraliqlar o'zgarmagan: alfa **2027-01-05**, 15% oynasi va "zaif signal" chegarasi 2027-01-12, alfa qarori **2027-01-19** (`--from 2027-01-05 --to 2027-01-12 --as-of 2027-01-19T00:00Z`), web launch **2027-01-21**; F9a ichki sanalari `docs/STATUS.md`, "F9a ish rejasi". Yangi yil kunlari alfa oynasidan tashqarida. Doira va mezonlar o'zgarmagan. (1.39 raqami `docs/play-account-options` branch'idagi, `main` ga kirmagan Play akkaunti variantlari uchun band) |
 | 1.33 | 2026-11-17 | FR-8 birinchi belgi mezoni (TZ 1.32) **boshqa yumshatilmaydi** (foydalanuvchi qarori). F4 shu mezon bajarilmagan holda, ochiq yozuv bilan yopiladi: "FR-8 birinchi belgi mezoni bajarilmagan (33 xabar, median 3.62 s, 1 xato)". Mezon **F9a (web launch) shartiga ko'chdi**: Gemini pullik tarifiga o'tgandan keyin kamida 30 xabar, kamida ikki xil kun, o'sha mezon (median ≤ 3 s, 90-persentil ≤ 15 s, `error` 0); o'tmasa web launch bo'lmaydi. Render log'i (2026-11-17): yagona xato — Gemini'ning ikki marta ketma-ket 503 "high demand" javobi, kod mo'ljallanganidek bitta qayta urinishdan keyin to'xtadi; sekin xabarlarda vaqt birinchi model chaqiruvida ketgan (6.6–11.6 s), bizning bosqichlarda emas |
 | 1.32 | 2026-11-17 | FR-8: "birinchi belgi 2 soniya ichida" mezoni o'zgardi (foydalanuvchi qarori, phase-4-status'dagi (a) varianti): mijoz tomonida, ulangan sahifada, **kamida 30 xabar, kamida ikki xil kun; median ≤ 3 s, 90-persentil ≤ 15 s, `error` 0**; 2 s — maqsad. Sabab: Gemini Flash-Lite'ning tezligi soatdan soatga o'zgaradi (bir kod bilan bir kunda 1.78 s va 2.95 s), 10 xabarlik median qaror bera olmaydi; 2026-11-13 dagi yakuniy o'lchovda median 2.95 s edi. **Sanalar 4 kunga surildi** (13–17-noyabr ish bo'lmadi): F4 yopish 2026-11-19, F5 alfa kodi 11-22, testerlar 11-23, Play yopiq testi 12-02, alfa qarori 12-07 (15% oynasi: 11-30 gacha ko'rsatilganlar), web launch 12-09, Play'ga ariza 12-16, do'konda 12-23 dan oldin emas; oraliqlar o'zgarmagan; iOS — yanvar, o'zgarmagan (§2, §8) |
 | 1.31 | 2026-11-13 | TZ 1.30 dagi ziddiyatlar bo'yicha qarorlar (foydalanuvchi): **do'konga ariza (F9b) F7 va F8 ni kutmaydi** — sharti F6 gate'i, F9a va Play yopiq testi; F8 va F7 do'kondan keyin yangilanish. Do'konda ko'rinish **2026-12-19 dan oldin emas**. **iOS hozir rejalanmaydi** — avval Android, iOS alohida qaror, yanvar. **Launch uchun 15% ham, 70% ham shart**; 70% yiqilsa onboarding tuzatiladi va qayta o'lchanadi, dvigatel qayta ishlanmaydi. **15% faqat 7 kunlik oynasi yopilgan tavsiyalar bo'yicha**, hisobotda tavsiyalar soni. Backlog: testerlardan oldin faqat NSFW va izohlar limiti xabari; recency sifat chegarasi va onboarding chiplari alfadan keyin; qolganlari F5 dan keyin (§2) |
