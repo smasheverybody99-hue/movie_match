@@ -123,7 +123,7 @@ export function install(): AuthClient {
     const needed = Math.max(10 - count, 0);
 
     if (path === "/me") {
-      return json({ id: "mock-user", created_at: "2026-09-01T00:00:00Z", rating_count: count, ratings_needed: needed, has_taste_profile: count > 0, taste_updated_at: null });
+      return json({ id: "mock-user", created_at: "2026-09-01T00:00:00Z", rating_count: count, ratings_needed: needed, has_taste_profile: count > 0, taste_updated_at: null, assistant_enabled: true });
     }
     if (path === "/me/dna") {
       const average = count ? ratings.reduce((s, r) => s + r.score, 0) / count : null;

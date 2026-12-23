@@ -7,8 +7,9 @@ sends it. Address from `docs/legal.md` §1: sales@themoviedb.org. Blanks are `[_
 Before sending:
 - fill in the blanks (name, country, contact, website);
 - check the tester count and the dates — they move;
-- the attribution sentence below says the TMDB logo is "being added": it is not in the
-  app yet (2026-11-28, only the notice and a link). Change the sentence once it is.
+- the attribution sentence below says the TMDB logo "is shown": on the web About screen
+  since `f9a-ai-free` (2026-12-23, TMDB's "blue short" logo, unmodified). The Android
+  app's About has the notice and the link, not the logo yet.
 
 Dates updated 2026-12-23 to TZ 1.40 (alpha 2027-01-05 to 2027-01-19, web launch 2027-01-21).
 
@@ -62,7 +63,7 @@ is needed before any revenue feature ships.
   from a film's scores and a tester's taste; those stored sentences may still be shown.
 - **Attribution:** the notice "This product uses the TMDB API but is not endorsed or
   certified by TMDB" and a link to themoviedb.org are on the About screen, on the web and
-  in the Android app. The TMDB logo is being added there before the public launch.
+  in the Android app. The TMDB logo is shown on the website's About screen.
 - **Not used:** watch-provider (JustWatch) data, and TMDB user or account data.
 
 My questions:

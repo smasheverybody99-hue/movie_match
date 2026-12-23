@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { renderWithProviders, TEST_SESSION } from "../test/utils";
-import Profile from "./Profile";
+import Profile, { About, TMDB_LOGO } from "./Profile";
 
 const ROUTE = { route: "/profile", path: "/profile" };
 
@@ -48,5 +48,26 @@ describe("Profile — language", () => {
       "O'zbek",
       "Русский",
     ]);
+  });
+});
+
+// F9a: TMDB's logo, unmodified, next to the exact notice (docs/legal.md §1; the file and its
+// path are pinned by services/api/tests/unit/test_attribution.py).
+describe("About — TMDB attribution", () => {
+  it("shows TMDB's logo, the notice and the link", () => {
+    renderWithProviders(<About />, { lang: "en" });
+    const section = screen.getByRole("region", { name: "About" });
+    const logo = within(section).getByRole("img", { name: "TMDB" });
+    expect(logo).toHaveAttribute("src", TMDB_LOGO);
+    expect(TMDB_LOGO).toBe("/tmdb-logo-blue-short.svg");
+    expect(
+      within(section).getByText(
+        "This product uses the TMDB API but is not endorsed or certified by TMDB.",
+      ),
+    ).toBeInTheDocument();
+    expect(within(section).getByRole("link", { name: "The Movie Database (TMDB)" })).toHaveAttribute(
+      "href",
+      "https://www.themoviedb.org/",
+    );
   });
 });

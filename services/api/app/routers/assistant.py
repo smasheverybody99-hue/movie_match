@@ -88,7 +88,7 @@ async def _verified(_: uuid.UUID = Depends(current_user_id)) -> float:
     responses={
         200: {"content": {"text/event-stream": {}}, "description": "The answer, streamed"},
         429: {"model": AssistantLimitOut, "description": "Today's messages are used up"},
-        503: {"description": "The assistant is not configured"},
+        503: {"description": "The assistant is turned off or not configured"},
     },
 )
 async def chat(
@@ -100,6 +100,10 @@ async def chat(
     assistant: Assistant | None = Depends(get_assistant),
     settings: Settings = Depends(get_settings),
 ) -> StreamingResponse | JSONResponse:
+    if not settings.assistant_enabled:
+        # ASSISTANT_ENABLED=false (the AI-free web launch, TZ 1.38): hiding the entry points
+        # is not enough, the endpoint itself refuses - before the daily limit is touched.
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "The assistant is turned off")
     if assistant is None:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "The assistant is not configured")
     # Everything before the stream, for the timing line: FR-8's 2 s is counted by the
