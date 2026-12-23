@@ -2,7 +2,7 @@
 
 Written 2026-11-23; updated 2026-11-28 to the current plan (free, no ads, web + Android
 APK, AI-free launch, TZ 1.37/1.38). The user sends it, if they choose to; Claude never
-sends it. Address from `docs/legal.md` §1: sales@themoviedb.org. Blanks are `[____]`.
+sends it. Address from `docs/legal.md` §1: sales@themoviedb.org. Final text 2026-12-23 (user): only `[ismingiz]` (name) and `[emailingiz]` (email) are left for the user to fill.
 
 Before sending:
 - fill in the blanks (name, country, contact, website);
@@ -26,20 +26,21 @@ once with Google Gemini (2026-10-01/02).
 
 Hello,
 
-I am [____ name], an independent developer in [____ country]. I am building Movie Match,
+I am [ismingiz], an independent developer in Uzbekistan. I am building Movie Match,
 a free film recommendation service that uses the TMDB API. Before its public web launch I
 would like to confirm which terms apply to it.
 
 **What it does.** People rate films they have seen. Movie Match suggests other films,
 shows how closely each one matches their taste, and gives a short reason. There is a
-website ([____ website]) and an Android app.
+website (https://movie-match.pages.dev) and an Android app.
 
 **Where it is now:**
-- A closed test with about [____ 7] invited testers runs from 2027-01-05 to 2027-01-19.
+- A closed test with about 10 invited testers runs from 2027-01-05 to 2027-01-19.
   The testers get the Android app as an APK file directly from me; it is not on Google
   Play.
 - The public web launch is planned for 2027-01-21. A Google Play release has no date yet.
-- I expect about [____] monthly active users in the first months.
+- It is a new, small service: I have no usage numbers yet, and I will share them once there are
+  some.
 
 **Money.** The service is free: no ads, no subscriptions, no paid features, no
 sponsorship and no affiliate links. Nothing about it earns revenue, and none is planned
@@ -79,5 +80,5 @@ My questions:
 Thank you for your time. I am happy to give more details or a demo.
 
 Kind regards,
-[____ name]
-[____ email] · [____ website]
+[ismingiz]
+[emailingiz] · https://movie-match.pages.dev
