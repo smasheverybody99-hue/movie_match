@@ -153,3 +153,14 @@ def _fresh_reason_stats() -> Iterator[None]:
     yield
     reasons.clear_cache()
     bands.clear_cache()
+
+
+@pytest.fixture(autouse=True)
+def _fresh_rate_limits() -> Iterator[None]:
+    """Every test starts with empty per-minute counts (app/services/rate_limit.py): the
+    auth suite alone sends dozens of bad tokens from one address within a minute."""
+    from app.services import rate_limit
+
+    rate_limit.reset()
+    yield
+    rate_limit.reset()

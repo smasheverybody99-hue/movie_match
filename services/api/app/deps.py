@@ -2,7 +2,7 @@
 
 import uuid
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jwt import PyJWKClient
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -12,6 +12,7 @@ from app.config import Settings, get_settings
 from app.db import get_session
 from app.providers import get_provider
 from app.providers.base import Assistant, Explainer
+from app.services import rate_limit
 from app.services.users import ensure_user
 
 _bearer = HTTPBearer(auto_error=False)
@@ -25,12 +26,64 @@ def get_jwks_client(settings: Settings = Depends(get_settings)) -> PyJWKClient |
     return auth.jwks_client(auth.jwks_url(settings.supabase_project_url))
 
 
+WRITES = frozenset({"POST", "PUT", "PATCH", "DELETE"})
+
+
+def client_address(request: Request) -> str | None:
+    """The caller's address, from the CF-Connecting-IP that Cloudflare sets; None without it.
+
+    The API's onrender.com name resolves to Cloudflare, which answers 403 (error 1000) to a
+    request that brings its own CF-Connecting-IP (both checked live, 2026-12-23), so a
+    client cannot choose the value. If two ever arrive, the last is the edge's: a proxy appends.
+
+    X-Forwarded-For is not used: Cloudflare appends to what the client sent. Neither is the
+    peer address: it can be a proxy's, one for many people."""
+    values = request.headers.getlist("cf-connecting-ip")
+    return values[-1].split(",")[-1].strip() or None if values else None
+
+
+def too_many(wait: int, detail: str) -> HTTPException:
+    return HTTPException(
+        status.HTTP_429_TOO_MANY_REQUESTS, detail, headers={"Retry-After": str(wait)}
+    )
+
+
 async def current_user_id(
+    request: Request,
     creds: HTTPAuthorizationCredentials | None = Depends(_bearer),
     settings: Settings = Depends(get_settings),
     jwks: PyJWKClient | None = Depends(get_jwks_client),
 ) -> uuid.UUID:
-    """Verify the Supabase access token and return its subject (app/auth.py, ADR 0007)."""
+    """Verify the Supabase access token and return its subject (app/auth.py, ADR 0007).
+
+    An address that sent too many missing or invalid tokens this minute gets 429 with
+    Retry-After for the next ones. A valid token always passes: a mobile operator puts many
+    people behind one address, and their expired sessions must not lock out the others.
+    Without a known address nothing is counted, rather than everyone together.
+
+    A signed-in user past the per-minute write limit gets 429 on a write
+    (app/services/rate_limit.py)."""
+    try:
+        user_id = await _verified_subject(creds, settings, jwks)
+    except HTTPException as exc:
+        address = client_address(request)
+        if exc.status_code == status.HTTP_401_UNAUTHORIZED and address is not None:
+            wait = rate_limit.take("auth", address, settings.failed_auth_per_minute_per_ip)
+            if wait is not None:
+                raise too_many(wait, "Too many sign-in failures, try again later") from exc
+        raise
+    if request.method in WRITES:
+        wait = rate_limit.take("write", str(user_id), settings.write_requests_per_minute_per_user)
+        if wait is not None:
+            raise too_many(wait, "Too many changes, try again later")
+    return user_id
+
+
+async def _verified_subject(
+    creds: HTTPAuthorizationCredentials | None,
+    settings: Settings,
+    jwks: PyJWKClient | None,
+) -> uuid.UUID:
     if creds is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Missing bearer token")
 
@@ -66,6 +119,7 @@ async def current_user_id(
 
 
 async def optional_user_id(
+    request: Request,
     creds: HTTPAuthorizationCredentials | None = Depends(_bearer),
     settings: Settings = Depends(get_settings),
     jwks: PyJWKClient | None = Depends(get_jwks_client),
@@ -77,7 +131,7 @@ async def optional_user_id(
     """
     if creds is None:
         return None
-    return await current_user_id(creds, settings, jwks)
+    return await current_user_id(request, creds, settings, jwks)
 
 
 async def current_user(
