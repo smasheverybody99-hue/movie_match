@@ -95,11 +95,20 @@ async def current_user(
 
 def get_assistant(settings: Settings = Depends(get_settings)) -> Assistant | None:
     """The configured provider's assistant (ADR 0009), or None without its key: the
-    endpoint then answers 503. Tests override this with a recorded or fake model."""
+    endpoint then answers 503. Tests override this with a recorded or fake model.
+
+    None, without touching the provider, while ASSISTANT_ENABLED is false (TZ 1.38)."""
+    if not settings.assistant_enabled:
+        return None
     return get_provider(settings).assistant()
 
 
 def get_explainer(settings: Settings = Depends(get_settings)) -> Explainer | None:
     """The configured provider's explanation generator, or None without its key
-    (explanations then stay null). The provider keeps one client per process."""
+    (explanations then stay null). The provider keeps one client per process.
+
+    None, without touching the provider, while EXPLANATIONS_GENERATE is false: the cache
+    still answers, nothing new is generated (TZ 1.38)."""
+    if not settings.explanations_generate:
+        return None
     return get_provider(settings).explainer()

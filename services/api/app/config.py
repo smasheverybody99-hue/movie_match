@@ -80,8 +80,14 @@ class Settings(BaseSettings):
     # Whether the clients offer the assistant: GET /me says so, and the Android app shows
     # its tab only while it is true (user decision, 2026-11-24). On in the alpha; the AI-free
     # web launch sets ASSISTANT_ENABLED=false (TZ 1.38, docs/prompts/phase-09a-web-launch.md),
-    # and the tab goes without a new APK.
+    # and the tab goes without a new APK. False also closes POST /assistant/chat (503) and
+    # the provider's assistant is never built (app/deps.py).
     assistant_enabled: bool = True
+    # Whether a film page may GENERATE a "why you'll like this" sentence. False (the AI-free
+    # web launch, TZ 1.38): the sentence comes from the explanations cache only, otherwise
+    # the answer is `no_generator` and the client shows its template from `named_traits`;
+    # no request then reaches the provider (app/deps.py). On in the alpha.
+    explanations_generate: bool = True
     # "Why you'll like this" generations per user per day. Cached ones are free and
     # unlimited. Measured 2026-10-02: ~$0.00013 each at the standard rate, so 20 a day is
     # ~$0.08 a month for the heaviest user, inside TZ's $0.20 (docs/costs.md).

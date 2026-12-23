@@ -41,10 +41,14 @@ async def api_client(
     explainer: object = None,
     assistant: object = None,
     settings: dict | None = None,
+    provider_deps: bool = False,
 ) -> AsyncIterator[httpx.AsyncClient]:
     """The app on `session`. No explanation generator or assistant unless a fake one is passed:
     tests never reach a real LLM. Tokens verify against the test key set, never the
-    network; `project_url=""` leaves the server without auth configuration."""
+    network; `project_url=""` leaves the server without auth configuration.
+
+    `provider_deps=True` keeps the app's own `get_explainer` / `get_assistant`, for a test
+    that traps the provider factory behind them (test_no_provider_call.py)."""
 
     async def _session() -> AsyncIterator[AsyncSession]:
         yield session
@@ -55,8 +59,9 @@ async def api_client(
     )
     key_set = jwks or StaticJWKClient()
     app.dependency_overrides[get_jwks_client] = lambda: key_set if project_url else None
-    app.dependency_overrides[get_explainer] = lambda: explainer
-    app.dependency_overrides[get_assistant] = lambda: assistant
+    if not provider_deps:
+        app.dependency_overrides[get_explainer] = lambda: explainer
+        app.dependency_overrides[get_assistant] = lambda: assistant
     try:
         transport = httpx.ASGITransport(app=app)
         async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
