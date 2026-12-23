@@ -134,6 +134,20 @@ jobs:
         working-directory: apps/web
         run: npm test
 
+      # F9a security: no high or critical advisory in the web dependencies (dev ones
+      # included: the toolchain runs on this runner) ...
+      - name: npm audit --audit-level=high
+        working-directory: apps/web
+        run: npm audit --audit-level=high
+
+      # ... and no known vulnerability in the API's installed packages. pip-audit is
+      # installed here only, never on a developer's machine.
+      - name: pip-audit
+        working-directory: services/api
+        run: |
+          python -m pip install pip-audit
+          pip-audit --skip-editable
+
       # Phase 3 pass condition: no `any` in the web codebase.
       - name: 'No ": any" in apps/web/src'
         working-directory: apps/web
