@@ -20,6 +20,11 @@ dependencies = [
   "google-genai>=2.25,<3",
   "tenacity>=9.0",
   "redis>=5.2",
+  # Floors for two indirect packages, from pip-audit (2026-12-23): certifi (httpx) PYSEC-2026-4320,
+  # pyasn1 (google-genai via google-auth) CVE-2026-119194..119197. Patch/minor fixes; a fresh
+  # install would usually resolve them anyway, the floors make sure it does.
+  "certifi>=2026.10.18",
+  "pyasn1>=0.6.5",
 ]
 
 [project.optional-dependencies]
