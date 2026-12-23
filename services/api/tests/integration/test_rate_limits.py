@@ -50,23 +50,73 @@ def _wait(response) -> int:  # type: ignore[no-untyped-def]
     return int(response.headers["Retry-After"])
 
 
+def _from(address: str, headers: dict[str, str] | None = None) -> dict[str, str]:
+    """Headers as they reach the app when Cloudflare saw the request come from `address`."""
+    return {**(headers or {}), "CF-Connecting-IP": address}
+
+
 async def test_bad_tokens_from_one_address_are_slowed(seeded: AsyncSession, clock: Clock) -> None:
-    forged = auth(uuid.uuid4(), forged=True)
+    forged = _from("198.51.100.1", auth(uuid.uuid4(), forged=True))
     async with api_client(seeded, settings={"failed_auth_per_minute_per_ip": 3}) as client:
         for _ in range(3):
             assert (await client.get("/me", headers=forged)).status_code == 401
-        assert (await client.get("/me")).status_code == 429  # a missing token counts too
-        # past the limit even a valid token waits: guessing stays slow
-        blocked = await client.get("/me", headers=auth(uuid.uuid4()))
+        blocked = await client.get("/me", headers=_from("198.51.100.1"))  # missing counts too
         assert 1 <= _wait(blocked) <= 60
         assert blocked.json() == {"detail": "Too many sign-in failures, try again later"}
 
         clock.now += 61
-        assert (await client.get("/me", headers=auth(uuid.uuid4()))).status_code == 200
+        assert (await client.get("/me", headers=forged)).status_code == 401
+
+
+async def test_a_valid_token_passes_from_a_slowed_address(
+    seeded: AsyncSession, clock: Clock
+) -> None:
+    """People behind one operator address: expired sessions do not lock out the others."""
+    async with api_client(seeded, settings={"failed_auth_per_minute_per_ip": 1}) as client:
+        anonymous = _from("198.51.100.1")
+        assert (await client.get("/me", headers=anonymous)).status_code == 401
+        _wait(await client.get("/me", headers=anonymous))
+        signed_in = _from("198.51.100.1", auth(uuid.uuid4()))
+        assert (await client.get("/me", headers=signed_in)).status_code == 200
+
+
+async def test_two_addresses_are_counted_apart(seeded: AsyncSession, clock: Clock) -> None:
+    async with api_client(seeded, settings={"failed_auth_per_minute_per_ip": 1}) as client:
+        assert (await client.get("/me", headers=_from("198.51.100.1"))).status_code == 401
+        _wait(await client.get("/me", headers=_from("198.51.100.1")))
+        assert (await client.get("/me", headers=_from("198.51.100.2"))).status_code == 401
+
+
+async def test_a_forged_address_does_not_escape_the_limit(
+    seeded: AsyncSession, clock: Clock
+) -> None:
+    """A new made-up address on every request, the edge's own value after it. (Live,
+    Cloudflare refuses a request that brings CF-Connecting-IP, before the app sees it.)"""
+
+    def forged(n: int) -> list[tuple[str, str]]:
+        fake = f"203.0.113.{n}"
+        return [
+            ("CF-Connecting-IP", fake),
+            ("cf_connecting_ip", fake),
+            ("X-Forwarded-For", fake),
+            ("True-Client-IP", fake),
+            ("CF-Connecting-IP", "198.51.100.1"),
+        ]
+
+    async with api_client(seeded, settings={"failed_auth_per_minute_per_ip": 2}) as client:
+        for n in range(2):
+            assert (await client.get("/me", headers=forged(n))).status_code == 401
+        _wait(await client.get("/me", headers=forged(2)))
+
+
+async def test_without_an_address_nobody_shares_a_count(seeded: AsyncSession, clock: Clock) -> None:
+    async with api_client(seeded, settings={"failed_auth_per_minute_per_ip": 1}) as client:
+        for _ in range(3):
+            assert (await client.get("/me")).status_code == 401
 
 
 async def test_good_tokens_are_not_counted_as_failures(seeded: AsyncSession, clock: Clock) -> None:
-    me = auth(uuid.uuid4())
+    me = _from("198.51.100.1", auth(uuid.uuid4()))
     async with api_client(seeded, settings={"failed_auth_per_minute_per_ip": 2}) as client:
         for _ in range(5):
             assert (await client.get("/me", headers=me)).status_code == 200

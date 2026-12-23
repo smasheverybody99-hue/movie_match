@@ -331,6 +331,15 @@ branch: gate yashil → foydalanuvchidan merge ruxsati → merge → `/health`.
 | Token'siz yoki yaroqsiz token'li so'rov | 30 / daqiqa / IP (`CF-Connecting-IP`) | `failed_auth_per_minute_per_ip` |
 | Assistant | 30 / kun / foydalanuvchi (avvalgidek) | `assistant_daily_calls_per_user` |
 
+**Mijoz IP'si (tekshirildi 2026-12-23).** `onrender.com` nomi DNS'da Cloudflare'ga boradi
+(`…cdn.cloudflare.net`, `Server: cloudflare`). Mijoz `CF-Connecting-IP` ni o'zi yuborsa,
+Cloudflare 403 (error 1000) qaytaradi, so'rov API'ga yetmaydi. `X-Forwarded-For` ishonchsiz:
+Cloudflare mijoz yuborganiga faqat qo'shadi (https://developers.cloudflare.com/fundamentals/reference/http-headers/);
+Render hujjatida mijoz IP'si sarlavhasi yo'q, faqat xodim javobi "birinchi element" (2021,
+https://feedback.render.com/features/p/send-the-correct-xforwardedfor). Sarlavha kelmasa hech narsa
+sanalmaydi — hamma bitta proksi IP'siga yig'ilmaydi. **Yaroqli token bu limitda hech qachon
+to'xtatilmaydi**: mobil operator ortida ko'p odam bitta IP'da.
+
 Daqiqalik limitdan oshsa 429 va `Retry-After`. Ular API jarayoni xotirasida sanaladi (bitta
 Render nusxasi, bitta worker): qayta ishga tushsa, hisob noldan boshlanadi; ikkinchi nusxa
 qo'shilsa, umumiy hisob kerak bo'ladi.

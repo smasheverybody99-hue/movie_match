@@ -78,7 +78,7 @@ class Settings(BaseSettings):
     # makes, all endpoints together; a person rating films fast makes a few a minute.
     write_requests_per_minute_per_user: int = Field(default=120, ge=1)
     # Requests with a missing or invalid token, per client address (Cloudflare's
-    # CF-Connecting-IP); past it, even a valid token waits, so guessing is slow.
+    # CF-Connecting-IP, app/deps.py client_address). A valid token is never held back by it.
     failed_auth_per_minute_per_ip: int = Field(default=30, ge=1)
     # The closed alpha runs the assistant and the explanations on Gemini's free tier (ADR
     # 0004, exception of 2026-11-17): every user accepts the data notice before using the

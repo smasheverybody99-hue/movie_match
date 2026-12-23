@@ -29,12 +29,17 @@ def get_jwks_client(settings: Settings = Depends(get_settings)) -> PyJWKClient |
 WRITES = frozenset({"POST", "PUT", "PATCH", "DELETE"})
 
 
-def client_address(request: Request) -> str:
-    """The caller's address: Cloudflare (in front of Render) sets CF-Connecting-IP and
-    overwrites one a client sends."""
-    return request.headers.get("cf-connecting-ip") or (
-        request.client.host if request.client else "unknown"
-    )
+def client_address(request: Request) -> str | None:
+    """The caller's address, from the CF-Connecting-IP that Cloudflare sets; None without it.
+
+    The API's onrender.com name resolves to Cloudflare, which answers 403 (error 1000) to a
+    request that brings its own CF-Connecting-IP (both checked live, 2026-12-23), so a
+    client cannot choose the value. If two ever arrive, the last is the edge's: a proxy appends.
+
+    X-Forwarded-For is not used: Cloudflare appends to what the client sent. Neither is the
+    peer address: it can be a proxy's, one for many people."""
+    values = request.headers.getlist("cf-connecting-ip")
+    return values[-1].split(",")[-1].strip() or None if values else None
 
 
 def too_many(wait: int, detail: str) -> HTTPException:
@@ -52,18 +57,20 @@ async def current_user_id(
     """Verify the Supabase access token and return its subject (app/auth.py, ADR 0007).
 
     An address that sent too many missing or invalid tokens this minute gets 429 with
-    Retry-After before its token is looked at; a signed-in user past the per-minute write
-    limit gets 429 on a write (app/services/rate_limit.py)."""
-    address = client_address(request)
-    limit = settings.failed_auth_per_minute_per_ip
-    wait = rate_limit.retry_after("auth", address, limit)
-    if wait is not None:
-        raise too_many(wait, "Too many sign-in failures, try again later")
+    Retry-After for the next ones. A valid token always passes: a mobile operator puts many
+    people behind one address, and their expired sessions must not lock out the others.
+    Without a known address nothing is counted, rather than everyone together.
+
+    A signed-in user past the per-minute write limit gets 429 on a write
+    (app/services/rate_limit.py)."""
     try:
         user_id = await _verified_subject(creds, settings, jwks)
     except HTTPException as exc:
-        if exc.status_code == status.HTTP_401_UNAUTHORIZED:
-            rate_limit.record("auth", address)
+        address = client_address(request)
+        if exc.status_code == status.HTTP_401_UNAUTHORIZED and address is not None:
+            wait = rate_limit.take("auth", address, settings.failed_auth_per_minute_per_ip)
+            if wait is not None:
+                raise too_many(wait, "Too many sign-in failures, try again later") from exc
         raise
     if request.method in WRITES:
         wait = rate_limit.take("write", str(user_id), settings.write_requests_per_minute_per_user)
