@@ -8,6 +8,13 @@ import { useAuth } from "../lib/auth";
 import { exportFileName, saveJson } from "../lib/download";
 import { useDeleteAccount, useExportData } from "../lib/queries";
 
+/**
+ * TMDB's own logo, unmodified (themoviedb.org/about/logos-attribution, "blue short",
+ * downloaded 2026-12-23). services/api/tests/unit/test_attribution.py pins the file and
+ * this path.
+ */
+export const TMDB_LOGO = "/tmdb-logo-blue-short.svg";
+
 /** TMDB attribution: required on the free tier from the day the app is public (docs/legal.md). */
 export function About() {
   const t = useT();
@@ -16,6 +23,8 @@ export function About() {
       <h2 className="section-title" id="about-title">
         {t("profile.about")}
       </h2>
+      {/* Smaller than the app's own mark, as TMDB asks; 273.42 x 35.52 viewBox at 14 px. */}
+      <img className="tmdb-logo" src={TMDB_LOGO} alt="TMDB" width={108} height={14} />
       <p>{t("profile.tmdb")}</p>
       <p>
         <a href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">
