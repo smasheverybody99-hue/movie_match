@@ -2,7 +2,7 @@
 
 import uuid
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from jwt import PyJWKClient
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -12,6 +12,7 @@ from app.config import Settings, get_settings
 from app.db import get_session
 from app.providers import get_provider
 from app.providers.base import Assistant, Explainer
+from app.services import rate_limit
 from app.services.users import ensure_user
 
 _bearer = HTTPBearer(auto_error=False)
@@ -25,12 +26,57 @@ def get_jwks_client(settings: Settings = Depends(get_settings)) -> PyJWKClient |
     return auth.jwks_client(auth.jwks_url(settings.supabase_project_url))
 
 
+WRITES = frozenset({"POST", "PUT", "PATCH", "DELETE"})
+
+
+def client_address(request: Request) -> str:
+    """The caller's address: Cloudflare (in front of Render) sets CF-Connecting-IP and
+    overwrites one a client sends."""
+    return request.headers.get("cf-connecting-ip") or (
+        request.client.host if request.client else "unknown"
+    )
+
+
+def too_many(wait: int, detail: str) -> HTTPException:
+    return HTTPException(
+        status.HTTP_429_TOO_MANY_REQUESTS, detail, headers={"Retry-After": str(wait)}
+    )
+
+
 async def current_user_id(
+    request: Request,
     creds: HTTPAuthorizationCredentials | None = Depends(_bearer),
     settings: Settings = Depends(get_settings),
     jwks: PyJWKClient | None = Depends(get_jwks_client),
 ) -> uuid.UUID:
-    """Verify the Supabase access token and return its subject (app/auth.py, ADR 0007)."""
+    """Verify the Supabase access token and return its subject (app/auth.py, ADR 0007).
+
+    An address that sent too many missing or invalid tokens this minute gets 429 with
+    Retry-After before its token is looked at; a signed-in user past the per-minute write
+    limit gets 429 on a write (app/services/rate_limit.py)."""
+    address = client_address(request)
+    limit = settings.failed_auth_per_minute_per_ip
+    wait = rate_limit.retry_after("auth", address, limit)
+    if wait is not None:
+        raise too_many(wait, "Too many sign-in failures, try again later")
+    try:
+        user_id = await _verified_subject(creds, settings, jwks)
+    except HTTPException as exc:
+        if exc.status_code == status.HTTP_401_UNAUTHORIZED:
+            rate_limit.record("auth", address)
+        raise
+    if request.method in WRITES:
+        wait = rate_limit.take("write", str(user_id), settings.write_requests_per_minute_per_user)
+        if wait is not None:
+            raise too_many(wait, "Too many changes, try again later")
+    return user_id
+
+
+async def _verified_subject(
+    creds: HTTPAuthorizationCredentials | None,
+    settings: Settings,
+    jwks: PyJWKClient | None,
+) -> uuid.UUID:
     if creds is None:
         raise HTTPException(status.HTTP_401_UNAUTHORIZED, "Missing bearer token")
 
@@ -66,6 +112,7 @@ async def current_user_id(
 
 
 async def optional_user_id(
+    request: Request,
     creds: HTTPAuthorizationCredentials | None = Depends(_bearer),
     settings: Settings = Depends(get_settings),
     jwks: PyJWKClient | None = Depends(get_jwks_client),
@@ -77,7 +124,7 @@ async def optional_user_id(
     """
     if creds is None:
         return None
-    return await current_user_id(creds, settings, jwks)
+    return await current_user_id(request, creds, settings, jwks)
 
 
 async def current_user(

@@ -73,6 +73,13 @@ class Settings(BaseSettings):
     # stalled stream, so four at worst; off-topic ones count too, and so does one that ran
     # out of time (its tokens were spent).
     assistant_daily_calls_per_user: int = 30
+    # Request limits per minute (F9a security, numbers approved by the user 2026-12-23),
+    # app/services/rate_limit.py. Writes: every POST/PUT/PATCH/DELETE a signed-in user
+    # makes, all endpoints together; a person rating films fast makes a few a minute.
+    write_requests_per_minute_per_user: int = Field(default=120, ge=1)
+    # Requests with a missing or invalid token, per client address (Cloudflare's
+    # CF-Connecting-IP); past it, even a valid token waits, so guessing is slow.
+    failed_auth_per_minute_per_ip: int = Field(default=30, ge=1)
     # The closed alpha runs the assistant and the explanations on Gemini's free tier (ADR
     # 0004, exception of 2026-11-17): every user accepts the data notice before using the
     # app. Set DATA_NOTICE_REQUIRED=false once the key is on the paid tier.
