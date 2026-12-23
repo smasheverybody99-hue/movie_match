@@ -10,6 +10,8 @@ Before sending:
 - the attribution sentence below says the TMDB logo is "being added": it is not in the
   app yet (2026-11-28, only the notice and a link). Change the sentence once it is.
 
+Dates updated 2026-12-23 to TZ 1.40 (alpha 2027-01-05 to 2027-01-19, web launch 2027-01-21).
+
 Facts behind the numbers (2026-11-28): 5,000 films ingested from TMDB, 500 of them scored
 and recommended (`catalogue_target` 500, TZ 1.5); ~7 testers (target 12); the testers get
 the Android app as an APK file, not from Google Play (paused until the $25 account, TZ
@@ -32,10 +34,10 @@ shows how closely each one matches their taste, and gives a short reason. There 
 website ([____ website]) and an Android app.
 
 **Where it is now:**
-- A closed test with about [____ 7] invited testers runs from 2026-11-29 to 2026-12-13.
+- A closed test with about [____ 7] invited testers runs from 2027-01-05 to 2027-01-19.
   The testers get the Android app as an APK file directly from me; it is not on Google
   Play.
-- The public web launch is planned for 2026-12-15. A Google Play release has no date yet.
+- The public web launch is planned for 2027-01-21. A Google Play release has no date yet.
 - I expect about [____] monthly active users in the first months.
 
 **Money.** The service is free: no ads, no subscriptions, no paid features, no
