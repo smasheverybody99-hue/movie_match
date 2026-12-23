@@ -5,6 +5,7 @@ import { NavLink, Outlet, useLocation, useMatch, useNavigate } from "react-route
 import { useT, type MessageKey } from "../i18n";
 import { useAuth } from "../lib/auth";
 import { useOnline } from "../lib/useOnline";
+import { useAssistantEnabled } from "../lib/useAssistantEnabled";
 import { useRatingQueue } from "../lib/useRatingQueue";
 import { Icon } from "./Icon";
 import { Logo } from "./Logo";
@@ -12,7 +13,7 @@ import { SaveAlert } from "./SaveAlert";
 
 /**
  * The design's five sections. Web: left sidebar from 640px; below that a top bar and a
- * bottom bar (design system, desktop).
+ * bottom bar (design system, desktop). Assistant only while the server offers it (TZ 1.38).
  */
 const SECTIONS: { to: string; label: MessageKey; icon: LucideIcon; end?: boolean }[] = [
   { to: "/", label: "nav.home", icon: House, end: true },
@@ -90,6 +91,8 @@ function Avatar() {
 export function AppShell() {
   const t = useT();
   const location = useLocation();
+  const assistant = useAssistantEnabled() === true;
+  const sections = SECTIONS.filter((s) => s.to !== "/assistant" || assistant);
   return (
     <div className="shell">
       <a href="#main" className="skip-link">
@@ -99,7 +102,7 @@ export function AppShell() {
         <Brand size={32} />
         <nav aria-label={t("nav.label")}>
           <ul className="nav-list">
-            {SECTIONS.map((s) => (
+            {sections.map((s) => (
               <li key={s.to}>
                 <NavLink to={s.to} end={s.end} className="nav-link">
                   <span className="nav-icon">
@@ -138,7 +141,7 @@ export function AppShell() {
           </div>
         </main>
         <nav className="bottom-nav" aria-label={t("nav.label")}>
-          {SECTIONS.map((s) => (
+          {sections.map((s) => (
             <NavLink key={s.to} to={s.to} end={s.end}>
               <span className="nav-icon">
                 <Icon as={s.icon} size={22} />

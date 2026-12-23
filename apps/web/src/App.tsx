@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link, Navigate, Route, Routes } from "react-router-dom";
 
+import { AssistantRoute } from "./components/AssistantRoute";
 import { DataNoticeGate } from "./components/DataNotice";
 import { AppShell } from "./components/Layout";
 import { Loading, Skeleton } from "./components/States";
@@ -85,7 +86,14 @@ export default function App() {
       >
         <Route index element={<Feed />} />
         <Route path="search" element={<Search />} />
-        <Route path="assistant" element={<Assistant />} />
+        <Route
+          path="assistant"
+          element={
+            <AssistantRoute>
+              <Assistant />
+            </AssistantRoute>
+          }
+        />
         <Route path="movie/:id" element={<MoviePage />} />
         <Route path="watchlist" element={<Watchlist />} />
         <Route path="dna" element={<Dna />} />
