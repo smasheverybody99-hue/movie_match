@@ -179,6 +179,8 @@ a { color: inherit; }
   font-family: var(--font-body); font-size: 16px; font-weight: 700; line-height: 24px; margin: var(--space-4) 0 12px;
 }
 .section-title .icon { color: var(--muted); }
+/* TMDB attribution logo (About): smaller than the app's own mark, as TMDB asks. */
+.tmdb-logo { display: block; height: 14px; width: auto; margin-block: var(--space-2); }
 .skeleton-title { width: 180px; height: 24px; }
 .feed-section:first-of-type .section-title { margin-top: 0; }
 .muted { color: var(--muted); }
